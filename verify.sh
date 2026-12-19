@@ -6,6 +6,14 @@ if [ "${1:-}" != "--prepared" ]; then
   exec lake env bash ./verify.sh --prepared
 fi
 root="$PWD"
+# Lake may give paths relative to the checkout. Keep them valid after cd.
+IFS=: read -r -a search_dirs <<< "${LEAN_PATH:-}"
+LEAN_PATH=""
+for dir in "${search_dirs[@]}"; do
+  [[ -n "$dir" ]] || continue
+  if [[ "$dir" != /* ]]; then dir="$root/$dir"; fi
+  LEAN_PATH="${LEAN_PATH:+$LEAN_PATH:}$dir"
+done
 lean_bin="$(lean --print-prefix)/bin/lean"
 "$lean_bin" --version
 "$lean_bin" --version | grep -F 'version 4.19.0,' >/dev/null
