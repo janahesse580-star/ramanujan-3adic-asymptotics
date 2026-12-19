@@ -1,0 +1,366 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm,top=25mm,bottom=25mm,headheight=15pt,headsep=12pt,footskip=27pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,fancyhdr,xcolor}
+\definecolor{ink}{HTML}{152D41}
+\definecolor{accent}{HTML}{006761}
+\definecolor{muted}{HTML}{466074}
+\usepackage[unicode,colorlinks,linkcolor=accent,urlcolor=accent,citecolor=accent,
+ pdftitle={Exact 3-adic valuations of the logarithmic asymptotic coefficients of a Ramanujan q-series},
+ pdfauthor={JanaHesse580}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}JanaHesse580}
+\fancyhead[R]{\small\sffamily\color{muted}Logarithmic coefficients of a Ramanujan series}
+\fancyfoot[L]{\small\sffamily\color{muted}Preprint\quad / \quad v0.3.0}
+\fancyfoot[R]{\small\sffamily\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newcommand{\sect}[1]{\section*{\color{ink}#1}\pdfbookmark[1]{#1}{sec\thepage}}
+\newcommand{\para}[1]{\par\smallskip\noindent\textbf{\color{accent}#1.}\enspace}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\F}{\mathbb F}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Hh}{\mathcal H}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\ff}[1]{\texttt{\small #1}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{3pt}
+\setlength{\emergencystretch}{1.8em}
+\renewcommand{\baselinestretch}{1.13}
+\raggedbottom
+\begin{document}
+\setlength{\abovedisplayskip}{8pt}
+\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\pdfbookmark[1]{Theorem and consequences}{theorem}
+\begin{center}
+{\color{ink}\bfseries\fontsize{18}{22}\selectfont
+Exact 3-adic valuations of the logarithmic\\[2pt]
+asymptotic coefficients of a Ramanujan $q$-series\par}
+\vspace{10pt}
+{\large JanaHesse580}\par
+\end{center}
+\noindent\textbf{\color{accent}Abstract.}
+We determine the exact $3$-adic valuation of every positive-order coefficient
+$c_k$ in the logarithmic asymptotic expansion of a series in Ramanujan's
+last letter to Hardy. The normalized coefficients $k!c_k$ are integral away
+from $2$ and $5$. We determine their residues in $\F_9$, proving that none
+vanishes. The proof uses a moment estimate to interpolate an integer shift
+at $1/2$. A differential operator on a three-dimensional quotient then
+controls every order. The accompanying Lean 4 development starts from
+the original infinite sum.
+
+\section*{\color{ink}1\quad The main result}
+For $0<q<1$ put $p_n(q)=(q;q)_n=\prod_{j=1}^n(1-q^j)$, with $p_0=1$, and set
+\[
+ F(q)=\sum_{n\ge0}\frac{q^{n(n+1)/2}}{p_n(q)^2},
+ \qquad d=\sqrt5>0,\qquad R=\Z[d,1/10].
+\]
+The polynomial $x^2-5$ is irreducible modulo $3$. Thus $R/3R\simeq\F_9$,
+and we take the valuation at the unique prime above $3$ in $\Q(d)$
+with $v_3(3)=1$.
+
+\para{Theorem}
+There is a unique sequence $(c_k)_{k\ge1}$ such that for each fixed $N\ge1$,
+as $t\to0^+$,
+\begin{equation}
+ \log F(\ee^{-t})=\frac{\pi^2}{5t}+\frac12\log\frac{t}{2\pi d}
+       +\sum_{k=1}^{N} c_kt^k+O_N(t^{N+1}).\label{eq:exp}
+\end{equation}
+For every $k\ge1$, we have $k!c_k\in R$ and
+\begin{equation}
+ \boxed{\,v_3(c_k)=-v_3(k!)\,},\qquad
+ k!c_k\equiv
+ \begin{cases}
+ d & k=1,\\
+ 1 & k\ge2\text{ even},\\
+ -d & k\ge3\text{ odd}
+ \end{cases} \pmod{3R}.\label{eq:main}
+\end{equation}
+In particular, $c_k\ne0$ at every positive order. The exponential factor
+in the corresponding expansion of $F$ cannot terminate.
+
+\para{First terms}
+The first four values are
+\[
+ c_1=\frac{d}{40},\qquad c_2=\frac{1}{50},\qquad
+ c_3=\frac{23d}{6000},\qquad c_4=\frac{103}{15000}.
+\]
+In the residue formula the negative sign for odd indices begins at $k=3$. All statements concern finite asymptotic truncations
+on the positive real axis. No convergence of the series in $t$ is assumed.
+For instance, $3!c_3=23d/1000\equiv-d\bmod3R$, so the third coefficient
+has valuation $-1$ even though the first two have valuation zero.
+
+\newpage
+\sect{2\quad Reduction to two integer shifts}
+Write $q=\ee^{-t}$, $Q=q^2$, $P(q)=\prod_{j\ge1}(1-q^j)$ and
+\[
+ B_m(q)=\sum_{n\ge0}\frac{q^{n(2n+m)}}{p_n(Q)}\qquad(m=0,1,\ldots).
+\]
+For fixed $0<q<1$ the product $P(q)$ is positive since
+$-\log(1-q^j)\le q^j/(1-q)$. This gives a uniform positive lower bound
+for the finite products and absolute convergence of all these sums.
+
+\para{Watson's transformation}
+Define
+\[
+ T_n=n(n+1)/2,\qquad v_n=q^{T_n}/p_n(q),\qquad
+ S_n=\sum_{k\ge0}(-1)^k q^{nk}v_k.
+\]
+Using $(1-q^k)v_k=q^k v_{k-1}$
+gives $S_n=(1-q^{n+1})S_{n+1}$. Since $S_n\to1$, we get $p_n(q)S_n=P(q)$.
+Hence
+\[
+ P(q)F(q)=\sum_{n,k\ge0}(-1)^k v_nv_kq^{nk}
+ =\sum_{m\ge0}q^{T_m}b_m,\qquad
+ b_m=\sum_{n+k=m}\frac{(-1)^k}{p_n(q)p_k(q)}.
+\]
+The rearrangement is dominated by $\sum v_nv_k$. For
+$A(z)=\sum_{n\ge0}z^n/p_n(q)$ we have $A(qz)=(1-z)A(z)$.
+The product $A(z)A(-z)=\sum b_m z^m$ therefore gives
+$(1-q^{m+2})b_{m+2}=b_m$, with $b_0=1$, $b_1=0$. Consequently
+\begin{equation}
+ F(q)=B_1(q)/P(q).\label{eq:watson}
+\end{equation}
+
+\para{A bilateral identity}
+We give the recurrence used in the formal proof of the two
+Rogers--Ramanujan identities. For $k,n\ge0$ put $y=Q^n$, $u=Q^{k+1}$ and
+\begin{align*}
+ W_{k,n}&=(-1)^nq^{5n^2-n+4kn}\,p_{n+k}(Q)/p_n(Q),\\
+ f_{k,n}&=W_{k,n}(1-y^6u^3),\qquad S_k^*=\sum_{n\ge0}f_{k,n},\\
+ C_{k,n}&=W_{k,n}(1-y)(1+y+uy^3+Qu^2y^5-Qu^3y^6).
+\end{align*}
+Here $W_{k+1,n}=y^2(1-uy)W_{k,n}$ and
+$(1-Qy)W_{k,n+1}=-y^5u^2(1-uy)W_{k,n}$. Substitution and expansion give
+\[
+ f_{k,n}-f_{k+1,n}-u f_{k+2,n}=C_{k,n}-C_{k,n+1}.
+\]
+Both boundary terms vanish on summation. Thus $S_k^*=S_{k+1}^*+Q^{k+1}S_{k+2}^*$.
+Subtracting consecutive even shifts directly in $B_{2k}$ gives the
+same recurrence. As $k\to\infty$, $S_k^*\to P(Q)$ and $B_{2k}\to1$ by dominated
+convergence, using $|f_{k,n}|\le q^{5n^2-n}$. The ratio $S_k^*/B_{2k}$ is a
+convex combination of its next two values. Bounds within any $\varepsilon$
+of the limiting value thus propagate backwards to all $k$, proving
+$S_k^*=P(Q)B_{2k}$.
+
+\newpage
+\sect{3\quad Normalization at the real cusp}
+Let $Z(A,B)=\sum_{n\in\Z}(-1)^n\exp(-An^2+Bn)$ for $A>0$, $B\in\mathbb R$.
+The terms with indices $n,-n-1$ of $Z(5t,t)$ sum to $f_{0,n}$.
+For $k=1$, let $V_n=(-1)^nq^{5n^2+3n}$ and $C_n=V_nQ^{n+1}(1-Q^n)$.
+Then $f_{1,n}=V_n(1-Q^{2n+1})+C_{n+1}-C_n$. The first part pairs the
+indices $-n,n+1$ and the telescoping term has zero sum. Therefore
+\begin{equation}
+ P(Q)B_{2j}(q)=Z(5t,(2j+1)t),\qquad j=0,1.\label{eq:rr}
+\end{equation}
+
+\para{Gaussian transformations}
+Poisson summation of the alternating Gaussian, pairing the frequencies
+$m+1/2$ and $-m-1/2$, gives
+\[
+ Z(A,B)=\sqrt{\frac{\pi}{A}}\ee^{(B^2-\pi^2)/(4A)}
+ \sum_{m\ge0}2\cos\!\left(\frac{(2m+1)\pi B}{2A}\right)
+ \ee^{-\pi^2m(m+1)/A}.
+\]
+\para{The Euler product}
+For clarity, the pentagonal identity $P(q)=Z(3t/2,t/2)$ follows from
+a short recurrence. Write
+$R_k=\sum_{n\ge0}q^{(k+1)n}p_{n+k}(q)/p_k(q)$.
+Telescoping $p_{n+1}(q)-p_n(q)$ gives $P(q)=1-qR_0$.
+For $b=q^{k+1}$ put $T=\sum_{n\ge0} b^n p_{n+k+1}(q)/p_{k+1}(q)$.
+Removing the initial term gives $R_k=1+b(1-b)T$. Subtracting $bT$ from $T$ gives
+$(1-b)T=1-qb^2 R_{k+1}$, so $R_k=1+b-qb^3R_{k+1}$.
+With $A_m=(-1)^mq^{(3m^2-m)/2}$, iteration yields
+\[
+ P(q)=1+\sum_{m=1}^k A_m(1+q^m)+A_{k+1}R_k .
+\]
+The remainder vanishes since $0<R_k\le (1-q)^{-1}$, and $A_{-m}=q^mA_m$.
+In the Gaussian formula with $A=3t/2$ and $B=t/2$,
+$m\equiv1\bmod3$ contributes zero. Reindexing $m=-3n$ for $n\le0$
+and $m=3n-1$ for $n>0$ recovers the pentagonal sum at the dual argument,
+so that
+\begin{equation}
+ P(q)=\sqrt{2\pi/t}\,\ee^{t/24-\pi^2/(6t)}P(\ee^{-4\pi^2/t}).\label{eq:eta}
+\end{equation}
+For \eqref{eq:rr}, the leading cosine is positive, and the remaining terms
+are $O(\ee^{-c/t})$ for some $c>0$ by a geometric bound. Also
+$\log P(\ee^{-b/t})=O(\ee^{-b/t})$ for fixed $b>0$. Dividing by \eqref{eq:eta}
+at $2t$ yields, with $r=2j+1$,
+\[
+ B_{2j}(q)=\frac{2\cos(r\pi/10)}{\sqrt5}
+ \exp\!\left(\frac{\pi^2}{30t}+
+       \left(\frac{r^2}{20}-\frac1{12}\right)t\right)
+ \bigl(1+O(\ee^{-c/t})\bigr).
+\]
+Put $a=(d-1)/2$. Then $a+a^2=1$,
+$2\cos(\pi/10)/\sqrt5=1/\sqrt{ad}$ and $\cos(3\pi/10)/\cos(\pi/10)=a$.
+
+\para{The half shift}
+Define $J_b=B_{2b}/(a^bB_0)$ for $b\in\frac12\Z_{\ge0}$.
+In particular $J_0=1$ and $J_1=Q^{-1/5}(1+O(\ee^{-c/t}))$.
+Using \eqref{eq:watson}, \eqref{eq:eta} and $B_1=\sqrt a B_0J_{1/2}$ gives
+\begin{equation}
+ \log F(q)-\frac{\pi^2}{5t}-\frac12\log\frac{t}{2\pi d}
+ =\log J_{1/2}-\frac{3t}{40}+O(\ee^{-c/t}).\label{eq:normal}
+\end{equation}
+Indeed $1/30+1/6=1/5$ and $-1/30-1/24=-3/40$.
+The exponentially small error is $O_N(t^{N+1})$ for every fixed $N$.
+
+\newpage
+\sect{4\quad Interpolation by moments}
+For $Q=q^2$ define a probability distribution on $n\ge0$ and a random variable $V$ by
+\[
+ \Pr(n)=\frac{Q^{n^2}}{p_n(Q)B_0(q)},\qquad V=\frac{Q^n}{a}.
+\]
+Then $0<V<2$ and $J_b=\E[V^b]$. In particular, the half shift is the
+expectation of $\sqrt V$. We estimate it by finitely many integer moments
+to any prescribed order.
+
+\para{Concentration}
+Write $u=1-Q$. Cancelling $1-Q^n$ against the last factor of $p_n(Q)$
+and shifting $n$ down by one gives
+$\E[(1-aV)f(V)]=a^2Q\E[V^2 f(QV)]$ for bounded $f$. Subtracting
+$a^2\E[V^2 f(V)]$ gives
+\[
+ \E[(1-V)(1+a^2V)f(V)]=a^2\E[V^2\{Qf(QV)-f(V)\}].
+\]
+Put $M_r=\E[(1-V)^{2r}]$ and choose $f(x)=(1-x)^{2r+1}$.
+The left side is at least $M_{r+1}$. For $0\le x\le2$ we have
+$|1-Qx|\le |1-x|+u$ and $|(1-Qx)-(1-x)|\le2u$.
+Factoring the difference of powers thus gives
+\[
+ |Qf(Qx)-f(x)|\le C_r u\bigl(|1-x|^{2r}+u^{2r}\bigr).
+\]
+Since $a^2 V^2\le1$, we get $M_{r+1}\le C_r u(M_r+u^{2r})$.
+Induction from $M_0=1$ yields $M_r=O_r(u^r)$.
+
+\para{A finite approximation}
+Let $W(X)=(1+X)^{1/2}=\sum_{i\ge0}w_iX^i$ and $\Delta J_j=J_{j+1}-J_j$.
+Taylor's theorem near $1$ gives a bound
+\[
+ \left|\sqrt x-\sum_{i=0}^{2m+1}w_i(x-1)^i\right|
+ \le C_m |x-1|^{2m+2}\qquad(0\le x\le2).
+\]
+Away from $1$ this follows by compactness, also at $x=0$. Taking
+expectations and using $\E[(V-1)^i]=(\Delta^iJ)_0$ proves
+\begin{equation}
+ J_{1/2}=\sum_{i=0}^{2m+1}w_i(\Delta^iJ)_0+O_m(u^{m+1}).\label{eq:newton}
+\end{equation}
+
+\para{Integer shifts}
+Set $X=Q-1$. Subtracting consecutive even shifts cancels a factor
+$1-Q^n$ and gives $B_{2j}=B_{2j+2}+Q^{j+1}B_{2j+4}$.
+By Section 3 the integer moments have expansions $\Hh_j$ given by
+\begin{equation}
+ \Hh_0=1,\quad \Hh_1=(1+X)^{-1/5},\quad
+ \Hh_j=a\Hh_{j+1}+a^2(1+X)^{j+1}\Hh_{j+2}.\label{eq:rec}
+\end{equation}
+Indeed each division by $a^2Q^{j+1}$ is bounded near $Q=1$ for fixed
+$j$. This propagates the expansions with their remainder estimates.
+
+\newpage
+\sect{5\quad Arithmetic of the logarithmic derivative}
+For each $m$, substitute \eqref{eq:rec} in \eqref{eq:newton} and retain
+degrees through $m$. The resulting polynomials agree through the
+smaller truncation order, since a first differing term would contradict
+the two error bounds after division by its power of $X$. Thus they
+define a single expansion $H$ of $J_{1/2}$ with $H(0)=1$.
+Both $W$ and $\Hh_1$ have coefficients in $R$ by their root equations,
+since $2,5$ are units in $R$. Since $a^{-1}=1+a$, \eqref{eq:rec} and
+\eqref{eq:newton} imply $H\in R[[X]]$.
+
+\para{The linear term}
+Comparing linear coefficients in \eqref{eq:rec} and checking the initial
+values gives
+\[
+ [X]\Hh_j=-\frac j5+\frac{a-2}{10}j(j-1).
+\]
+This quadratic has vanishing third and higher differences. Newton
+interpolation at $j=1/2$ in \eqref{eq:newton} yields $[X]H=-(3+d)/80$.
+By \eqref{eq:normal}, $c_1=-2[X]H-3/40=d/40$. In particular $c_1\equiv d\bmod 3R$.
+
+\para{Clearing the factorial}
+Substitution of $X=\ee^{-2t}-1$ and the formal logarithm give the expansion
+in \eqref{eq:exp}. At every fixed order this is justified by Taylor's
+theorem for $\log$ near $1$ and $X=O(t)$. Uniqueness follows as above.
+Set $D=(1+X)\partial_X$ and $U=H^{-1}DH\in R[[X]]$. The chain rule in
+characteristic zero gives
+\begin{equation}
+ k!c_k=(-2)^k(D^{k-1}U)(0)\quad (k\ge2).\label{eq:operator}
+\end{equation}
+This proves integrality in $R$ before any reduction modulo $3$.
+
+\para{Three coefficients suffice}
+Work in $R[[X]]/(3,X^3)$. At $m=2$ the six weights in \eqref{eq:newton}
+reduce to $1,-1,1,1,-1,1$, the coefficients of $(1+X)^5$ modulo $3$.
+As $1+\Delta$ shifts the index by one, this gives $H=\Hh_5$ in the quotient.
+Here $d^2=-1$, $a=1-d$, $a^2=d$ and $\Hh_1=1+X$. Iterating \eqref{eq:rec},
+the linear and quadratic coefficients for $\Hh_1,\ldots,\Hh_5$ are
+\[
+ (1,0),\quad(d,-d),\quad(0,-d),\quad(1,-d),\quad(d,d).
+\]
+Since $D(X^3)=3X^2(1+X)$, $D$ descends to this quotient. Direct division gives
+\[
+ H=1+dX+dX^2,\qquad U=d+X+(1+d)X^2.
+\]
+Thus $(DU)(0)=1$ and $(D^2U)(0)=-d$. On the basis $1,1+X,(1+X)^2$,
+$D$ acts diagonally with eigenvalues $0,1,2$, so $D^3=D$.
+Equation \eqref{eq:operator} and $-2\equiv1\bmod3$ now give \eqref{eq:main}.
+Each residue is nonzero, making $k!c_k$ a unit at $3$. This proves the
+valuation and nonvanishing assertions. \hfill$\square$
+
+\newpage
+\sect{6\quad Scope and verification}
+\para{Relation to previous work}
+The normalization in \eqref{eq:exp} is the one in Zhou \cite[Sec.~1.1]{zhou}.
+Parry \cite[Theorem 3.1]{parry} states that infinitely many logarithmic
+coefficients are nonzero and studies divergence of a related expansion.
+Our argument does not use that divergence claim. It determines a
+nonzero residue at each positive order. Nontermination alone gives
+no radius of convergence.
+
+The sum $B_1(q)$ is a rank-one Nahm sum with parameters $A=2$, $B=1/2$
+at $Q=\ee^{-2t}$. General expansions are available in \cite[Theorem 3.1]{gz}.
+In Helminen's notation \cite[Sec.~3]{helminen}, taking deformation
+parameter $1$ and scaling the small variable by $2$ gives
+$c_k=2^k S_k$ for $k\ge2$. The formulas for $S_2,S_3$ recover the second
+and third coefficients on page 1. Section 5 uses the reduction of a
+logarithmic derivative to obtain a single rule for every $k$.
+
+\para{Formal statement}
+In \ff{Ramanujan.lean}, open the namespace
+\ff{Ramanujan.Analytic}. The theorem \ff{explicit\_statement} spells
+out the sum, each remainder bound and uniqueness, with $c_0=0$. Its
+congruences have integer witnesses $A,B$ and $M\ge0$ for
+$k!c_k-r_k=3(A+Bd)/10^M$, where $r_k$ is the residue in \eqref{eq:main}.
+The result \ff{positive\_orders} covers every $k\ge1$.
+The development proves the pentagonal identity and both bilateral
+identities and uses Gaussian Poisson summation from mathlib.
+
+\para{Reproduction}
+The project pins Lean and mathlib at v4.19.0. Run \ff{lake exe cache get}
+and \ff{bash verify.sh} from the repository root. The script compiles
+the project, audits transitive axiom dependencies and replays the project
+declarations in the same Lean kernel with external dependencies loaded.
+The finite numerical checks are diagnostics. The proof of \eqref{eq:main}
+does not extrapolate from them.
+
+\para{Disclosure}
+OpenAI's ChatGPT and Codex assisted with the mathematical derivation,
+Lean code, numerical checks and preparation of the manuscript.
+This preprint makes no priority claim.
+
+\begingroup\small\raggedright
+\begin{thebibliography}{9}\setlength{\itemsep}{1pt}
+\bibitem{parry} D. Parry, \emph{Explaining Ramanujan's \textquotedblleft Unclosed\textquotedblright{} Comment in His Last Letter to Hardy},
+\href{https://arxiv.org/abs/1512.07436}{arXiv:1512.07436}, 2015, revised 2016.
+\bibitem{gz} S. Garoufalidis and D. Zagier, \emph{Asymptotics of Nahm sums at roots of unity},
+\href{https://doi.org/10.1007/s11139-020-00266-x}{Ramanujan J. \textbf{55} (2021), 219--238}.
+\bibitem{zhou} N. H. Zhou, \emph{Theta functions and transformations of bilateral basic hypergeometric series},
+\href{https://arxiv.org/abs/2605.05094v2}{arXiv:2605.05094v2}, 2026.
+\bibitem{helminen} J. Helminen, \emph{Perturbative duality of deformed Nahm sums and the limits of low-order modularity tests},
+\href{https://doi.org/10.5281/zenodo.24988035}{Zenodo 10.5281/zenodo.24988035}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}
