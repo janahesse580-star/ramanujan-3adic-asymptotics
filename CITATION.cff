@@ -5,6 +5,8 @@ title: "Exact 3-adic valuations of the logarithmic asymptotic coefficients of a 
 authors:
   - family-names: "JanaHesse580"
 version: "0.3.0"
+date-released: "2026-12-19"
+doi: "10.5281/zenodo.25425515"
 repository-code: "https://github.com/janahesse580-star/ramanujan-3adic-asymptotics"
 license: MIT
 keywords:

@@ -1,6 +1,8 @@
 # 拉马努金级数对数渐近系数的精确 3 进赋值
 
-**JanaHesse580** · v0.3.0 · [English](README.md) · [论文](paper/ramanujan-3adic.pdf) · [Lean 定理](Ramanujan.lean)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25425515.svg)](https://doi.org/10.5281/zenodo.25425515)
+
+**JanaHesse580** · [v0.3.0](https://github.com/janahesse580-star/ramanujan-3adic-asymptotics/releases/tag/v0.3.0) · [English](README.md) · [论文](paper/ramanujan-3adic.pdf) · [Lean 定理](Ramanujan.lean)
 
 **全阶结论已在 Lean 4 中证明。** 论文第 1 节给出定理，第 6 节说明核验范围。结论针对实数 t 从右侧趋于 0。原始函数是 F(q) = Σ q^(n(n+1)/2)/(q;q)ₙ²，n 从 0 起。令 d = √5 取正根，R = ℤ[d,1/10]。
 
@@ -100,6 +102,8 @@ python3 checks/identities.py
 
 ## 署名与许可
 
-引用信息见 [CITATION.cff](CITATION.cff)。本预印本由 JanaHesse580 署名，OpenAI 的 ChatGPT 和 Codex 参与数学推导、Lean 形式化、复核和文稿整理。本文不主张研究优先权，未声称通过同行评审。
+引用本次证明和预印本时，请使用 [v0.3.0 的 DOI 10.5281/zenodo.25425515](https://doi.org/10.5281/zenodo.25425515)。如需跟踪后续版本，可使用[全版本 DOI 10.5281/zenodo.25425514](https://doi.org/10.5281/zenodo.25425514)。引用格式见 [CITATION.cff](CITATION.cff) 和[英文说明中的 BibTeX](README.md#citation-and-scope)。
+
+本预印本由 JanaHesse580 署名，OpenAI 的 ChatGPT 和 Codex 参与数学推导、Lean 形式化、复核和文稿整理。本文不主张研究优先权，未声称通过同行评审。
 
 代码与构建脚本采用 [MIT](LICENSE)，论文与文档采用 [CC BY 4.0](LICENSE-paper.md)。

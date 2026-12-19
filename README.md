@@ -1,6 +1,8 @@
 # Exact 3-adic valuations of the logarithmic asymptotic coefficients of a Ramanujan q-series
 
-**JanaHesse580** · v0.3.0 · [Paper](paper/ramanujan-3adic.pdf) · [LaTeX](paper/main.tex) · [Lean theorem](Ramanujan.lean) · [中文说明](README.zh-CN.md)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25425515.svg)](https://doi.org/10.5281/zenodo.25425515)
+
+**JanaHesse580** · [v0.3.0](https://github.com/janahesse580-star/ramanujan-3adic-asymptotics/releases/tag/v0.3.0) · [Paper](paper/ramanujan-3adic.pdf) · [LaTeX](paper/main.tex) · [Lean theorem](Ramanujan.lean) · [中文说明](README.zh-CN.md)
 
 We prove that every positive-order coefficient in the logarithmic expansion below is nonzero. More precisely, its 3-adic valuation depends only on the factorial of its index. The proof gives the residue of each normalized coefficient and is formalized in Lean 4.
 
@@ -84,7 +86,21 @@ The first script uses exact rational arithmetic. The others evaluate the origina
 
 ## Citation and scope
 
-Cite JanaHesse580, *Exact 3-adic valuations of the logarithmic asymptotic coefficients of a Ramanujan q-series*, version 0.3.0. Machine-readable software metadata are in [CITATION.cff](CITATION.cff). Section 6 of the [paper](paper/ramanujan-3adic.pdf) discusses the relation to [Parry, Theorem 3.1](https://arxiv.org/abs/1512.07436), [Zhou, Section 1.1](https://arxiv.org/html/2605.05094v2#S1.SS1), and earlier formulas for Nahm sums.
+Cite [the archived release on Zenodo](https://doi.org/10.5281/zenodo.25425515) for this exact proof and its accompanying preprint. The [all-versions DOI](https://doi.org/10.5281/zenodo.25425514) follows the latest archived release. See also [CITATION.cff](CITATION.cff).
+
+```bibtex
+@software{JanaHesse580_2026_25425515,
+  author    = {{JanaHesse580}},
+  title     = {Exact 3-adic valuations of the logarithmic asymptotic coefficients of a {Ramanujan} {$q$}-series},
+  year      = {2026},
+  version   = {v0.3.0},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.25425515},
+  url       = {https://doi.org/10.5281/zenodo.25425515}
+}
+```
+
+Section 6 of the [paper](paper/ramanujan-3adic.pdf) discusses the relation to [Parry, Theorem 3.1](https://arxiv.org/abs/1512.07436), [Zhou, Section 1.1](https://arxiv.org/html/2605.05094v2#S1.SS1), and earlier formulas for Nahm sums.
 
 OpenAI's ChatGPT and Codex assisted with the mathematical derivation, Lean formalization, tests and manuscript. This is a preprint. No priority claim or peer review is implied.
 
