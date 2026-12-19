@@ -1,0 +1,13 @@
+/.lake/
+/.venv/
+__pycache__/
+*.pyc
+*.olean
+*.ilean
+*.trace
+.DS_Store
+Thumbs.db
+/paper/*.aux
+/paper/*.log
+/paper/*.out
+/paper/*.synctex.gz

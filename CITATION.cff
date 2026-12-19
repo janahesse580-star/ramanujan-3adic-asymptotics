@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+type: software
+message: "Please cite this version when using the Lean formalization or its verification scripts."
+title: "Exact 3-adic valuations of the logarithmic asymptotic coefficients of a Ramanujan q-series"
+authors:
+  - family-names: "JanaHesse580"
+version: "0.3.0"
+repository-code: "https://github.com/janahesse580-star/ramanujan-3adic-asymptotics"
+license: MIT
+keywords:
+  - "Lean 4"
+  - "q-series"
+  - "asymptotic expansions"
+  - "3-adic valuations"
