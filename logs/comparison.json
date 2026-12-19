@@ -1,0 +1,18 @@
+{
+  "platform": "Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)",
+  "reference": "Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)",
+  "modules": 60,
+  "sameModuleSet": true,
+  "sameAuditOutput": true,
+  "sameReplayOutput": true,
+  "comparison": "Compared complete lines in order, except platform string, newline encoding, and concurrent compile order.",
+  "omittedCompilerDeclarations": 20,
+  "checks": [
+    "Union of project theorem axiom dependencies: #[propext, Quot.sound, Classical.choice]",
+    "PASS: axiom allowlist checked on 567 theorem declarations.",
+    "PASS: 60 project modules, 567 theorem declarations, 659/679 constants checked. No project axioms.",
+    "PASS: build, axiom audit and project replay."
+  ],
+  "verificationLogSHA256": "F426C05E9F6EA15F4838FCA87EF5F7F2AC7D3514D42ED7DB2A6E736D5673EA15",
+  "referenceLogSHA256": "B99CA4EDF374A30CCFB643C8AF9CF6ED9FFA3AD3EF19E26C7CA76594AEBFE599"
+}

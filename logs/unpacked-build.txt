@@ -1,0 +1,300 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+Source check passed. Starting with an empty project olean directory.
+Compiled Ramanujan/Roots.lean
+Compiled Ramanujan/Family.lean
+Compiled Ramanujan/Model.lean
+Compiled Ramanujan/Kernel.lean
+Compiled Ramanujan/Embedding.lean
+Compiled Ramanujan/Seed.lean
+Compiled Ramanujan/Interpolation.lean
+Compiled Ramanujan/Jet.lean
+Compiled Ramanujan/Flow.lean
+Compiled Ramanujan/Order.lean
+Compiled Ramanujan/QSum.lean
+Compiled Ramanujan/Arithmetic.lean
+Compiled Ramanujan/Approx.lean
+Compiled Ramanujan/Balance.lean
+Compiled Ramanujan/Point.lean
+Compiled Ramanujan/SqrtError.lean
+Compiled Ramanujan/Fifth.lean
+Compiled Ramanujan/Diagonal.lean
+Compiled Ramanujan/IntApprox.lean
+Compiled Ramanujan/RawMoments.lean
+Compiled Ramanujan/Moment.lean
+Compiled Ramanujan/Taylor.lean
+Compiled Ramanujan/Transfer.lean
+Compiled Ramanujan/Bridge.lean
+Compiled Ramanujan/TimeDefs.lean
+Compiled Ramanujan/TimeCalc.lean
+Compiled Ramanujan/TimeUnique.lean
+Compiled Ramanujan/ExpFormal.lean
+Compiled Ramanujan/ExpEstimate.lean
+Compiled Ramanujan/Original.lean
+Compiled Ramanujan/Transport.lean
+Compiled Ramanujan/Normalize.lean
+Compiled Ramanujan/Decay.lean
+Compiled Ramanujan/EtaTail.lean
+Compiled Ramanujan/ThetaTail.lean
+Compiled Ramanujan/TinyCalc.lean
+Compiled Ramanujan/ShiftDecay.lean
+Compiled Ramanujan/Inputs.lean
+Compiled Ramanujan/WatsonDefs.lean
+Compiled Ramanujan/Alternating.lean
+Compiled Ramanujan/Euler.lean
+Compiled Ramanujan/Lattice.lean
+Compiled Ramanujan/Watson.lean
+Compiled Ramanujan/Explicit.lean
+Compiled Ramanujan/LinearTerm.lean
+Compiled Ramanujan/PentStep.lean
+Compiled Ramanujan/Pentagonal.lean
+Compiled Ramanujan/EtaRegroup.lean
+Compiled Ramanujan/Gauss.lean
+Compiled Ramanujan/GaussPair.lean
+Compiled Ramanujan/GaussFive.lean
+Compiled Ramanujan/Eta.lean
+Compiled Ramanujan/RogersDefs.lean
+Compiled Ramanujan/RogersStep.lean
+Compiled Ramanujan/RogersLimit.lean
+Compiled Ramanujan/RogersSpecial.lean
+Compiled Ramanujan/ThetaEnd.lean
+Compiled Ramanujan/Identities.lean
+Compiled Ramanujan/Reduction.lean
+Compiled Ramanujan.lean
+def Ramanujan.Analytic.WatsonIdentity : Prop :=
+∀ (q : ℝ), 0 < q → q < 1 → original q = B 1 q / etaProduct q
+Ramanujan.Analytic.watson : WatsonIdentity
+'Ramanujan.Analytic.watson' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.euler_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.lattice_group' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.alternating_even' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramanujan.Analytic.pentagonal {t : ℝ} (ht : 0 < t) :
+  etaProduct (Real.exp (-t)) = ∑' (n : ℤ), (-1) ^ n * Real.exp (-(3 * t / 2) * ↑n ^ 2 + t / 2 * ↑n)
+Ramanujan.Analytic.gauss_pair {A : ℝ} (ha : 0 < A) (B : ℝ) :
+  ∑' (n : ℤ), (-1) ^ n * Real.exp (-A * ↑n ^ 2 + B * ↑n) =
+    √(Real.pi / A) * Real.exp (B ^ 2 / (4 * A) - Real.pi ^ 2 / (4 * A)) *
+      ∑' (n : ℕ), 2 * Real.cos ((2 * ↑n + 1) * Real.pi * B / (2 * A)) * Real.exp (-(Real.pi ^ 2 / A) * ↑n * (↑n + 1))
+Ramanujan.Analytic.rogers_family {q : ℝ} (hq : 0 < q) (hq1 : q < 1) (k : ℕ) :
+  etaProduct (q ^ 2) * B (2 * k) q = rrSum q k
+Ramanujan.Analytic.rogers_bilateral {t : ℝ} (ht : 0 < t) (j : ℕ) (hj : j ≤ 1) :
+  etaProduct (Real.exp (-t) ^ 2) * B (2 * j) (Real.exp (-t)) =
+    ∑' (n : ℤ), (-1) ^ n * Real.exp (-(5 * t) * ↑n ^ 2 + ↑(2 * j + 1) * t * ↑n)
+Ramanujan.Analytic.eta_inversion : EtaIdentity
+Ramanujan.Analytic.theta_inversions : ThetaZeroIdentity ∧ ThetaOneIdentity
+Ramanujan.Analytic.eta_and_theta : EtaIdentity ∧ ThetaZeroIdentity ∧ ThetaOneIdentity
+'Ramanujan.Analytic.eta_and_theta' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ramanujan.Analytic.EtaIdentity : Prop :=
+∀ (t : ℝ),
+  0 < t →
+    etaProduct (Real.exp (-t)) =
+      √(2 * Real.pi / t) * Real.exp (t / 24 - Real.pi ^ 2 / (6 * t)) * etaProduct (Real.exp (-(4 * Real.pi ^ 2 / t)))
+def Ramanujan.Analytic.ThetaZeroIdentity : Prop :=
+∀ (t : ℝ), 0 < t → B 0 (Real.exp (-t)) = common t * (1 + thetaTail 1 t)
+def Ramanujan.Analytic.ThetaOneIdentity : Prop :=
+∀ (t : ℝ), 0 < t → B 2 (Real.exp (-t)) = common t * (1 + thetaTail 3 t) * alpha * Real.exp (2 * t / 5)
+def Ramanujan.Analytic.common : ℝ → ℝ :=
+fun t => Real.exp (Real.pi ^ 2 / (30 * t) - t / 30) / √(alpha * √5) / etaProduct (Real.exp (-(2 * Real.pi ^ 2 / t)))
+def Ramanujan.Analytic.thetaTail : ℕ → ℝ → ℝ :=
+fun r t => ∑' (n : ℕ), thetaTerm r t n
+def Ramanujan.Analytic.thetaTerm : ℕ → ℝ → ℕ → ℝ :=
+fun r t n =>
+  Real.cos ((2 * (↑n + 1) + 1) * ↑r * Real.pi / 10) / Real.cos (↑r * Real.pi / 10) *
+    Real.exp (-(Real.pi ^ 2 / (5 * t)) * (↑n + 1) * (↑n + 2))
+def Ramanujan.Analytic.original : ℝ → ℝ :=
+fun q => ∑' (n : ℕ), fTerm q n
+def Ramanujan.Analytic.fTerm : ℝ → ℕ → ℝ :=
+fun q n => q ^ (n * (n + 1) / 2) / poch q n ^ 2
+def Ramanujan.Analytic.poch : ℝ → ℕ → ℝ :=
+fun q n => ∏ j ∈ Finset.range n, (1 - q ^ (j + 1))
+def Ramanujan.Analytic.polyEval : PowerSeries ℝ → ℕ → ℝ → ℝ :=
+fun S k x => ∑ i ∈ Finset.range (k + 1), (PowerSeries.coeff ℝ i) S * x ^ i
+@[reducible] def Ramanujan.Model.Base : Type :=
+Localization.Away 10
+Ramanujan.Model.realEmb_root : Ramanujan.Model.realEmb Ramanujan.Model.root5 = √5
+Ramanujan.Model.realEmb_injective : Function.Injective ⇑Ramanujan.Model.realEmb
+Ramanujan.Model.rho_root5 : Ramanujan.Model.rho Ramanujan.Model.root5 = Ramanujan.Model.d
+def Ramanujan.Analytic.regular : ℝ → ℝ :=
+fun t => Real.log (original (Real.exp (-t))) - (Real.pi ^ 2 / (5 * t) + Real.log (t / (2 * Real.pi * √5)) / 2)
+def Ramanujan.Analytic.TimeExpansion : (ℝ → ℝ) → PowerSeries ℝ → Prop :=
+fun f S => ∀ (k : ℕ), TimeAt f S k
+def Ramanujan.Analytic.TimeAt : (ℝ → ℝ) → PowerSeries ℝ → ℕ → Prop :=
+fun f S k => ∃ C, 0 ≤ C ∧ ∃ δ, 0 < δ ∧ ∀ (t : ℝ), 0 < t → t ≤ δ → |f t - polyEval S k t| ≤ C * t ^ (k + 1)
+Ramanujan.Analytic.moment_bound (r : ℕ) :
+  ∃ C, 0 ≤ C ∧ ∀ (a q : ℝ), 1 / 2 ≤ a → a + a ^ 2 = 1 → 0 < q → q < 1 → moment a q r ≤ C * (1 - q ^ 2) ^ r
+Ramanujan.Analytic.actual_interpolation (m : ℕ) :
+  ∃ C,
+    0 ≤ C ∧ ∀ (q : ℝ), 0 < q → q < 1 → |actualHalf q - interp weights alpha (2 * m + 2) q| ≤ C * (1 - q ^ 2) ^ (m + 1)
+Ramanujan.Analytic.half_expansion (h : ShiftFlat) :
+  Approximates actualHalf ((PowerSeries.map Ramanujan.Model.realEmb) Ramanujan.H)
+Ramanujan.Analytic.full_expansion : TimeExpansion regular Ramanujan.regularLog
+Ramanujan.Analytic.regular_zero : (PowerSeries.coeff ℝ 0) Ramanujan.regularLog = 0
+Ramanujan.regular_linear : (PowerSeries.coeff ℝ 1) Ramanujan.regularLog = √5 / 40
+Ramanujan.regular_one_residue :
+  ∃ u,
+    (PowerSeries.coeff ℝ 1) Ramanujan.regularLog = Ramanujan.Model.realEmb u ∧ Ramanujan.Model.rho u = Ramanujan.Model.d
+Ramanujan.Analytic.integer_residues (S : PowerSeries ℝ) (hs : TimeExpansion regular S) (k : ℕ) (hk : 2 ≤ k) :
+  ∃ a b N, ↑k.factorial * (PowerSeries.coeff ℝ k) S = (if k % 2 = 0 then 1 else -√5) + 3 * (↑a + ↑b * √5) / 10 ^ N
+Ramanujan.Analytic.positive_orders :
+  (∃! S, TimeExpansion regular S) ∧
+    ∀ (S : PowerSeries ℝ),
+      TimeExpansion regular S →
+        ∀ (k : ℕ),
+          1 ≤ k →
+            (PowerSeries.coeff ℝ k) S ≠ 0 ∧
+              ∀ (z : ℤ), Ramanujan.HasThreeOrder ((PowerSeries.coeff ℝ k) S) z ↔ z = -↑(padicValNat 3 k.factorial)
+Ramanujan.Analytic.explicit_statement :
+  let expands := fun c =>
+    ∀ (k : ℕ),
+      ∃ C,
+        0 ≤ C ∧
+          ∃ δ,
+            0 < δ ∧
+              ∀ (t : ℝ),
+                0 < t →
+                  t ≤ δ →
+                    |Real.log
+                              (∑' (n : ℕ),
+                                Real.exp (-t) ^ (n * (n + 1) / 2) /
+                                  (∏ j ∈ Finset.range n, (1 - Real.exp (-t) ^ (j + 1))) ^ 2) -
+                            (Real.pi ^ 2 / (5 * t) + Real.log (t / (2 * Real.pi * √5)) / 2) -
+                          ∑ i ∈ Finset.range (k + 1), c i * t ^ i| ≤
+                      C * t ^ (k + 1);
+  (∃! c, expands c) ∧
+    ∀ (c : ℕ → ℝ),
+      expands c →
+        c 0 = 0 ∧
+          c 1 = √5 / 40 ∧
+            ∀ (k : ℕ),
+              2 ≤ k →
+                c k ≠ 0 ∧ ∃ a b N, ↑k.factorial * c k = (if k % 2 = 0 then 1 else -√5) + 3 * (↑a + ↑b * √5) / 10 ^ N
+'Ramanujan.Analytic.positive_orders' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.explicit_statement' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramanujan.Analytic.original_result :
+  (∃! S, TimeExpansion regular S) ∧
+    ∀ (S : PowerSeries ℝ),
+      TimeExpansion regular S →
+        ∀ (k : ℕ),
+          2 ≤ k →
+            (PowerSeries.coeff ℝ k) S ≠ 0 ∧
+              (∀ (z : ℤ), Ramanujan.HasThreeOrder ((PowerSeries.coeff ℝ k) S) z ↔ z = -↑(padicValNat 3 k.factorial)) ∧
+                ∃ u,
+                  ↑k.factorial * (PowerSeries.coeff ℝ k) S = Ramanujan.Model.realEmb u ∧
+                    (Ramanujan.Model.rho u = if k % 2 = 0 then 1 else -Ramanujan.Model.d) ∧ ¬3 ∣ u
+'Ramanujan.Analytic.original_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.actual_interpolation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.original_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.etaProduct_pos' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.sqrt_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.half_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.transported_expansion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.actual_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.expansion_of_identities' depends on axioms: [propext, Classical.choice, Quot.sound]
+Ramanujan.main (k : ℕ) (hk : 2 ≤ k) :
+  (PowerSeries.coeff ℝ k) Ramanujan.regularLog ≠ 0 ∧
+    ∀ (z : ℤ),
+      Ramanujan.HasThreeOrder ((PowerSeries.coeff ℝ k) Ramanujan.regularLog) z ↔ z = -↑(padicValNat 3 k.factorial)
+Ramanujan.Analytic.B_recurrence {q : ℝ} (hq : 0 < q) (hq1 : q < 1) (m : ℕ) :
+  B m q = B (m + 2) q + q ^ (m + 2) * B (m + 4) q
+'Ramanujan.Analytic.B_recurrence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Analytic.qTerm_summable' depends on axioms: [propext, Classical.choice, Quot.sound]
+def Ramanujan.HasThreeOrder : ℝ → ℤ → Prop :=
+fun x z => ∃ u v, ¬3 ∣ u ∧ ¬3 ∣ v ∧ x * Ramanujan.Model.realEmb v = Ramanujan.Model.realEmb u * 3 ^ z
+def Ramanujan.regularLog : PowerSeries ℝ :=
+Ramanujan.logSeries - (PowerSeries.C ℝ) (3 / 40) * PowerSeries.X
+def Ramanujan.IsNormalizedLog : PowerSeries ℝ → Prop :=
+fun L =>
+  (PowerSeries.constantCoeff ℝ) L = 0 ∧
+    Ramanujan.transported * (PowerSeries.derivative ℝ) L = (PowerSeries.derivative ℝ) Ramanujan.transported
+'Ramanujan.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.logSeries_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.existsUnique_log' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.cleared_residue' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.factorial_clearing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Model.rho_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.Model.realEmb_a' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.flow_congr' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Ramanujan.flow_X' depends on axioms: [propext, Classical.choice, Quot.sound]
+Union of project theorem axiom dependencies: #[propext, Quot.sound, Classical.choice]
+PASS: axiom allowlist checked on 567 theorem declarations.
+Module Ramanujan: 6 local constants
+Module Ramanujan.Reduction: 6 local constants
+Module Ramanujan.ShiftDecay: 3 local constants
+Module Ramanujan.Decay: 8 local constants
+Module Ramanujan.Normalize: 14 local constants
+Module Ramanujan.Original: 19 local constants
+Module Ramanujan.QSum: 18 local constants
+Module Ramanujan.ExpFormal: 5 local constants
+Module Ramanujan.TimeDefs: 3 local constants
+Module Ramanujan.Approx: 28 local constants
+Module Ramanujan.ExpEstimate: 7 local constants
+Module Ramanujan.Transport: 7 local constants
+Module Ramanujan.TimeUnique: 3 local constants
+Module Ramanujan.Bridge: 23 local constants
+Module Ramanujan.Arithmetic: 39 local constants
+Module Ramanujan.Order: 7 local constants
+Module Ramanujan.Flow: 17 local constants
+Module Ramanujan.Jet: 10 local constants
+Module Ramanujan.Seed: 18 local constants
+Module Ramanujan.Interpolation: 17 local constants
+Module Ramanujan.Family: 23 local constants
+Module Ramanujan.Roots: 19 local constants
+Module Ramanujan.Embedding: 19 local constants
+Module Ramanujan.Model: 29 local constants
+Module Ramanujan.Kernel: 3 local constants
+Module Ramanujan.Transfer: 10 local constants
+Module Ramanujan.Fifth: 4 local constants
+Module Ramanujan.Diagonal: 7 local constants
+Module Ramanujan.Taylor: 8 local constants
+Module Ramanujan.RawMoments: 5 local constants
+Module Ramanujan.IntApprox: 8 local constants
+Module Ramanujan.Balance: 8 local constants
+Module Ramanujan.SqrtError: 5 local constants
+Module Ramanujan.Moment: 23 local constants
+Module Ramanujan.Point: 2 local constants
+Module Ramanujan.TimeCalc: 12 local constants
+Module Ramanujan.TinyCalc: 7 local constants
+Module Ramanujan.ThetaTail: 13 local constants
+Module Ramanujan.EtaTail: 3 local constants
+Module Ramanujan.Watson: 6 local constants
+Module Ramanujan.WatsonDefs: 5 local constants
+Module Ramanujan.Lattice: 9 local constants
+Module Ramanujan.Alternating: 13 local constants
+Module Ramanujan.Euler: 14 local constants
+Module Ramanujan.Inputs: 20 local constants
+Module Ramanujan.Explicit: 2 local constants
+Module Ramanujan.Identities: 4 local constants
+Module Ramanujan.ThetaEnd: 8 local constants
+Module Ramanujan.RogersSpecial: 27 local constants
+Module Ramanujan.RogersDefs: 6 local constants
+Module Ramanujan.RogersLimit: 21 local constants
+Module Ramanujan.RogersStep: 14 local constants
+Module Ramanujan.GaussFive: 1 local constants
+Module Ramanujan.GaussPair: 2 local constants
+Module Ramanujan.Gauss: 7 local constants
+Module Ramanujan.Eta: 1 local constants
+Module Ramanujan.EtaRegroup: 23 local constants
+Module Ramanujan.Pentagonal: 13 local constants
+Module Ramanujan.PentStep: 18 local constants
+Module Ramanujan.LinearTerm: 13 local constants
+Compiler declaration omitted by replay: _private.Ramanujan.EtaRegroup.0.Ramanujan.Analytic.etaIndex._closed_2._cstage2
+Compiler declaration omitted by replay: Ramanujan.Analytic.rrExp._cstage2
+Compiler declaration omitted by replay: _private.Ramanujan.EtaRegroup.0.Ramanujan.Analytic.etaIndex._cstage1
+Compiler declaration omitted by replay: Ramanujan.diff.match_1._cstage1
+Compiler declaration omitted by replay: _private.Ramanujan.EtaRegroup.0.Ramanujan.Analytic.etaIndex._closed_4._cstage2
+Compiler declaration omitted by replay: Ramanujan.Analytic.rrExp._cstage1
+Compiler declaration omitted by replay: _private.Ramanujan.Family.0.Ramanujan.intSeries.match_1.splitter._cstage2
+Compiler declaration omitted by replay: _private.Ramanujan.Roots.0.Ramanujan.rootCoeff.match_1.splitter._cstage1
+Compiler declaration omitted by replay: Ramanujan.intSeries.match_1._cstage1
+Compiler declaration omitted by replay: _private.Ramanujan.Family.0.Ramanujan.intSeries.match_1.splitter._rarg._cstage2
+Compiler declaration omitted by replay: _private.Ramanujan.Roots.0.Ramanujan.rootCoeff.match_1.splitter._rarg._cstage2
+Compiler declaration omitted by replay: _private.Ramanujan.EtaRegroup.0.Ramanujan.Analytic.etaIndex._cstage2
+Compiler declaration omitted by replay: _private.Ramanujan.Roots.0.Ramanujan.rootCoeff.match_1._cstage1
+Compiler declaration omitted by replay: _private.Ramanujan.EtaRegroup.0.Ramanujan.Analytic.etaIndex._closed_1._cstage2
+Compiler declaration omitted by replay: _private.Ramanujan.Interpolation.0.Ramanujan.diff.match_1.splitter._cstage2
+Compiler declaration omitted by replay: _private.Ramanujan.Interpolation.0.Ramanujan.diff.match_1.splitter._cstage1
+Compiler declaration omitted by replay: _private.Ramanujan.Interpolation.0.Ramanujan.diff.match_1.splitter._rarg._cstage2
+Compiler declaration omitted by replay: _private.Ramanujan.Family.0.Ramanujan.intSeries.match_1.splitter._cstage1
+Compiler declaration omitted by replay: _private.Ramanujan.Roots.0.Ramanujan.rootCoeff.match_1.splitter._cstage2
+Compiler declaration omitted by replay: _private.Ramanujan.EtaRegroup.0.Ramanujan.Analytic.etaIndex._closed_3._cstage2
+PASS: 60 project modules, 567 theorem declarations, 659/679 constants checked. No project axioms.
+PASS: build, axiom audit and project replay.
